@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+:root {
+  --rf-bg: #faf7f2;
+  --rf-surface: #ffffff;
+  --rf-text: #231618;
+  --rf-muted: #6b585b;
+  --rf-primary: #5b1422;
+  --rf-accent: #b38b44;
+  --rf-emerald: #134a3b;
+  --rf-border: #e8ded1;
+  --rf-font-display: "Cormorant Garamond", Georgia, serif;
+  --rf-font-body: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --rf-font-arabic: "Amiri", "Cormorant Garamond", serif;
+  --rf-btn-radius: 2px;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--rf-bg);
+  color: var(--rf-text);
+  font-family: var(--rf-font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--rf-bg);
+  color: var(--rf-text);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--rf-font-display);
+}
+
+.font-body {
+  font-family: var(--rf-font-body);
+}
+
+.font-arabic {
+  font-family: var(--rf-font-arabic);
+  direction: rtl;
+}
+
+.rf-btn-radius {
+  border-radius: var(--rf-btn-radius);
+}
+
+@keyframes rfFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rfGentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes rfFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-rf-fade-up {
+  animation: rfFadeInUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-rf-fade {
+  animation: rfFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-rf-float {
+  animation: rfGentleFloat 6s ease-in-out infinite;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.luxury-shadow {
+  box-shadow: 0 24px 60px -28px rgba(35, 22, 24, 0.24);
+}
+
+.luxury-card-shadow {
+  box-shadow: 0 14px 36px -22px rgba(35, 22, 24, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-rf-fade-up,
+  .animate-rf-fade,
+  .animate-rf-float {
+    animation: none !important;
+    transition: none !important;
+  }
+}
